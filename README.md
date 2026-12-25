@@ -1,6 +1,6 @@
 # FakeBank
 
-[![CI](https://github.com/Godoy94/fake-bank/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/fake-bank/actions/workflows/ci.yml)
+[![CI](https://github.com/Godoy94/web-fake-bank/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-fake-bank/actions/workflows/ci.yml)
 
 Demonstração de internet banking no navegador. O painel mostra saldo, extrato com filtros, Pix e pagamento de boleto. Os dados são fictícios e ficam só na memória da aba: nenhum valor é enviado a uma instituição financeira.
 
@@ -22,6 +22,8 @@ A navegação entre as telas, na mesma aba, preserva o que foi feito. Recarregar
 
 O visual é o mesmo nas três versões.
 
+![Painel inicial do FakeBank, versão Angular, com saldo, resumo do mês, atalhos e últimas movimentações](docs/screenshot.png)
+
 ![Painel inicial com saldo, resumo do mês e últimas movimentações](docs/screenshots/inicio.png)
 
 ![Extrato filtrado nos últimos 7 dias](docs/screenshots/extrato.png)
@@ -38,7 +40,7 @@ O visual é o mesmo nas três versões.
 
 ### Angular
 
-Angular 22, componentes standalone, sem Zone.js, signals no saldo e nos filtros, e Reactive Forms no Pix e no boleto. Os testes usam o Vitest que já vinha com o projeto.
+Angular 22.3, componentes standalone, sem Zone.js, signals no saldo e nos filtros, e Reactive Forms no Pix e no boleto. Os testes usam o Vitest que já vinha com o projeto.
 
 ```bash
 cd angular
@@ -49,6 +51,7 @@ npm start
 `npm run dev` faz a mesma coisa. Abra [http://localhost:4200](http://localhost:4200).
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
@@ -57,7 +60,7 @@ O build de produção fica em `angular/dist/fake-bank/browser`.
 
 ### React
 
-React 19, Vite e TypeScript. O estado da conta fica num store pequeno, observado pelos componentes. Os testes usam Vitest e Testing Library.
+React 19.3, Vite e TypeScript. O estado da conta fica num store pequeno, observado pelos componentes. Os testes usam Vitest e Testing Library.
 
 ```bash
 cd react
@@ -68,13 +71,14 @@ npm run dev
 `npm start` também sobe o Vite. Abra [http://localhost:5173](http://localhost:5173).
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
 
 ### Vue
 
-Vue 3, Vite e TypeScript, com a Composition API. A conta é um objeto reativo injetado nas páginas. Os testes usam Vitest e Testing Library.
+Vue 3.5, Vite e TypeScript, com a Composition API. A conta é um objeto reativo injetado nas páginas. Os testes usam Vitest e Testing Library.
 
 ```bash
 cd vue
@@ -85,13 +89,14 @@ npm run dev
 `npm start` também funciona. Abra [http://localhost:5174](http://localhost:5174).
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
 
 ## Testes
 
-O CI, em `.github/workflows/ci.yml`, instala, testa e gera o build das três pastas em jobs separados. O badge no topo aponta para esse workflow.
+O CI, em `.github/workflows/ci.yml`, instala, roda o lint (oxlint), testa e gera o build das três pastas, no Node 22, em jobs separados. O badge no topo aponta para esse workflow.
 
 Os testes cobrem a lógica de verdade, não só a presença de um texto:
 

@@ -42,6 +42,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Rodar o lint
+        run: npm run lint
+
       - name: Rodar os testes
         run: npm test
 
